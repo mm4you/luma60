@@ -15,4 +15,4 @@ Trong lần kiểm tra MAD60 đang kết nối ngày 01/12/2026, firmware trả 
 
 Với **Nhịp thở đa sắc** do Luma60 tạo, thử nghiệm USB ghi nhận 9 bộ RGB và 10 mức độ sáng khác nhau trong 10 mẫu liên tiếp. Chế độ này cần Luma60 chạy để tiếp tục đổi màu.
 
-Người dùng xác nhận Nhịp thở đa sắc do Luma60 chạy làm LED thật đổi màu. Phép thử từng màu cơ bản lần lượt hiện đúng đỏ, lục và lam. Phép thử tạm thời với cả ba vùng cùng lúc cũng hiện đúng ba màu trên MAD60. LUT-01 vẫn chỉ hiện lam và lục theo quan sát, dù firmware đọc lại bảng màu đã gửi. Chưa xác minh việc lưu qua lần rút cáp và kết nối lại.
+Người dùng xác nhận Nhịp thở đa sắc do Luma60 chạy làm LED thật đổi màu. Phép thử từng màu cơ bản lần lượt hiện đúng đỏ, lục và lam. Phép thử tạm thời với cả ba vùng cùng lúc cũng hiện đúng ba màu trên MAD60. Trên MAD60 đã thử, cả sáu LUT đều cho màu LED khác bản xem trước, dù firmware đọc lại các bảng màu đã gửi. Riêng LUT-01 chỉ hiện lam và lục. Chưa xác minh việc lưu qua lần rút cáp và kết nối lại.
