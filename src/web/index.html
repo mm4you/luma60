@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Luma60 | MAD60 HE RGB</title>
+<!-- INLINE_CSS -->
+</head>
+<body>
+<main class="shell">
+<h1 class="sr-only">Luma60</h1>
+<header class="top">
+ <div class="brand"><span class="wordmark"><img class="wordmark-light" src="LUMA60_LOGO_DATA" alt="Luma60" width="99" height="33"><img class="wordmark-dark" src="LUMA60_DARK_LOGO_DATA" alt="Luma60" width="99" height="33"></span><span id="model-name" class="model"></span></div>
+ <div class="header-actions">
+  <details id="preset-menu" class="preset-menu"><summary>Preset</summary><div class="preset-menu-items surface"><button class="button quiet" id="import">Mở preset</button><button class="button quiet" id="export">Xuất preset</button><input type="file" id="preset-file" accept=".json,application/json" hidden></div></details>
+  <button id="theme-switch" class="theme-switch" type="button" aria-label="Đổi giao diện"><i class="theme-sun" aria-hidden="true" hidden></i><i class="theme-moon" aria-hidden="true"></i></button>
+  <div class="connection"><span class="status"><i id="status-dot"></i><span id="connection-label">Chưa kết nối</span></span><button id="connect" class="button">Kết nối bàn phím</button></div>
+ </div>
+</header>
+<div class="workspace">
+ <section class="stage" aria-labelledby="stage-title">
+  <div class="stage-head"><h2 id="stage-title">Xem trước</h2><button id="read" class="button quiet" disabled>Đọc từ bàn phím</button></div>
+  <div class="board-window"><div class="board" id="board" aria-label="Sơ đồ bàn phím MAD60 HE RGB"><img class="board-mark" src="LUMA60_LOGO_DATA" alt="" width="66" height="22"></div></div>
+  <div class="board-tools">
+   <div class="groups" aria-label="Chọn nhanh">
+    <button type="button" data-group="wasd">WASD</button><button type="button" data-group="numbers">Hàng số</button><button type="button" data-group="all">Tất cả</button><button type="button" data-group="none">Bỏ chọn</button>
+   </div>
+   <div class="history"><output class="key-readout" id="key-readout" aria-live="polite"></output><span class="mono" id="count">0 phím được chọn</span><button id="undo" title="Ctrl+Z" disabled>Hoàn tác</button><button id="redo" title="Ctrl+Y" disabled>Làm lại</button></div>
+  </div>
+ </section>
+ <aside class="inspector surface" aria-label="Chỉnh ánh sáng">
+  <div class="inspector-nav">
+   <div class="tabs" role="tablist" aria-label="Chỉnh ánh sáng">
+    <button id="tab-lut" role="tab" aria-controls="panel-lut" aria-selected="true">Bộ màu</button>
+    <button id="tab-effect" role="tab" aria-controls="panel-effect" aria-selected="false" tabindex="-1">Hiệu ứng</button>
+    <button id="tab-key" role="tab" aria-controls="panel-key" aria-selected="false" tabindex="-1">Từng phím</button>
+   </div>
+   <div class="light-level"><label for="brightness">Độ sáng</label><input id="brightness" type="range" min="0" max="210"><output id="brightness-val" for="brightness"></output></div>
+  </div>
+  <section id="panel-lut" role="tabpanel" aria-labelledby="tab-lut">
+   <div id="preset-tiles" class="lut-grid" aria-label="Bộ màu có sẵn"></div><p id="preset-description" class="helper">Chọn một bộ màu để thử trên sơ đồ.</p>
+  </section>
+  <section id="panel-effect" role="tabpanel" aria-labelledby="tab-effect" hidden>
+   <div class="effect-controls">
+    <div><label for="effect">Kiểu đèn</label><select id="effect"></select></div>
+    <div id="effect-color"><label for="effect-hex">Màu hiệu ứng</label><div class="color-row"><input id="effect-picker" type="color" aria-label="Chọn màu hiệu ứng"><input id="effect-hex" type="text" maxlength="7" spellcheck="false"></div></div>
+    <div><label for="speed">Tốc độ <output id="speed-val" for="speed"></output></label><input id="speed" type="range" min="1" max="255"></div>
+   </div>
+   <details class="balance-panel">
+    <summary>Cân bằng màu LED</summary>
+    <p class="helper">Giảm kênh đang lấn màu trên phím thật. Mã HEX trong preset giữ nguyên.</p>
+    <div class="balance-sliders">
+     <label for="gain-red">Đỏ <output id="gain-red-out" for="gain-red"></output></label><input id="gain-red" data-led-channel type="range" min="25" max="100">
+     <label for="gain-green">Lục <output id="gain-green-out" for="gain-green"></output></label><input id="gain-green" data-led-channel type="range" min="25" max="100">
+     <label for="gain-blue">Lam <output id="gain-blue-out" for="gain-blue"></output></label><input id="gain-blue" data-led-channel type="range" min="25" max="100">
+    </div>
+    <button id="reset-balance" class="button quiet" type="button">Đặt lại cân bằng</button>
+   </details>
+   <div class="diagnostic-actions"><button id="test-rgb" class="button quiet" type="button" disabled>Kiểm tra RGB</button><output id="rgb-phase" aria-live="polite"></output></div>
+  </section>
+  <section id="panel-key" role="tabpanel" aria-labelledby="tab-key" hidden>
+   <div class="key-controls">
+    <div><label for="hex">Màu phím</label><div class="color-row"><input id="picker" type="color" aria-label="Chọn màu phím"><input id="hex" type="text" maxlength="7" spellcheck="false"></div></div>
+    <div><span class="field-label">Màu nhanh</span><div id="swatches" class="swatches" aria-label="Màu chọn nhanh"></div></div>
+   </div>
+   <p id="color-help" class="helper">Chọn phím rồi chọn màu hoặc nhập mã HEX đủ 6 ký tự.</p>
+  </section>
+ </aside>
+</div>
+<footer class="bottom">
+ <p id="message" role="status" aria-live="polite">Kết nối USB để áp dụng màu lên MAD60 HE RGB.</p>
+ <div class="device-actions"><button id="apply" class="button" disabled>Gửi lại</button><button id="save" class="button primary" disabled>Lưu vào bàn phím</button></div>
+</footer>
+</main>
+<!-- INLINE_JS -->
+</body>
+</html>

@@ -1,0 +1,7 @@
+/dist/
+/docs/references/
+__pycache__/
+*.pfx
+*.p12
+*.key
+*.pem

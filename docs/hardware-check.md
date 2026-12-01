@@ -1,0 +1,14 @@
+# Kiểm tra MAD60 HE RGB
+
+Thiết bị hiện tại báo `373B:1054`, HID usage `FF60:0061`, VIA 9. Luma60 kiểm tra đúng collection, sau đó chỉ gửi lệnh đọc và đặt thông số LED. Nút lưu là nơi duy nhất gọi lệnh lưu cấu hình LED.
+
+1. Đóng công cụ cấu hình bàn phím khác. Kết nối USB trong Luma60 và chọn **Đọc từ bàn phím**.
+2. Bấm **Hiệu ứng → Kiểm tra RGB**. Quan sát đèn dưới phím tắt, đỏ, xanh lá và xanh lam ở từng lượt. Đây là kiểm tra trực quan, độc lập với dữ liệu USB.
+3. Bấm `LUT-01` và kiểm tra Esc đỏ, hàng số cam, cụm chữ xanh thép và Enter xanh ngọc. Bấm `LUT-02` rồi kiểm tra WASD.
+4. Chọn **Nhịp thở** hoặc **Dải màu chuyển động**, đổi tốc độ và quan sát chuyển động. Thử hai mức độ sáng. Các thay đổi được gửi tự động khi USB đã kết nối.
+5. Sau khi thấy LED đúng, bấm **Lưu vào bàn phím**, rút và cắm lại để kiểm tra tính lưu giữ.
+6. Nếu USB đọc lại đúng nhưng đèn sai, thử cùng một màu đỏ và chế độ tắt trong FGG HUB khi đã ngắt Luma60. Kết quả đối chiếu giúp xác định vấn đề nằm ở luồng lệnh hay ở cách bàn phím phát sáng. [FGG HUB](https://hub.fgg.com.cn/)
+
+Bài kiểm thử Chrome dùng thiết bị HID mô phỏng để kiểm tra chọn phím, tô màu, đọc, gửi, lưu, ngắt kết nối và nhập hoặc xuất preset. Kiểm tra qua USB thật xác minh dữ liệu firmware. Cần thêm quan sát bằng mắt trước khi xác nhận màu và chuyển động.
+
+Trong lần kiểm tra MAD60 đang kết nối ngày 01/12/2026, firmware trả lại cả sáu bảng màu và đúng bộ thông số gửi tự động cho hiệu ứng 28, tốc độ 173, độ sáng 106. Cấu hình trước thử nghiệm được phục hồi chính xác và không gọi lệnh lưu. Việc các giá trị khớp qua USB không xác nhận màu LED nhìn bằng mắt.

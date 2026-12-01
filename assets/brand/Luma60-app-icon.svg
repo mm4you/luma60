@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="icon-title">
+  <title id="icon-title">Luma60 app icon</title>
+  <defs>
+    <linearGradient id="icon-led" gradientUnits="userSpaceOnUse" x1="0" y1="156" x2="0" y2="568">
+      <stop offset="0" stop-color="#F7F4FC"/>
+      <stop offset=".46" stop-color="#F7F4FC"/>
+      <stop offset=".68" stop-color="#E8DEFF"/>
+      <stop offset=".86" stop-color="#C8B6FF"/>
+      <stop offset="1" stop-color="#AE91FA"/>
+    </linearGradient>
+  </defs>
+  <rect x="48" y="48" width="928" height="928" rx="220" fill="#292733"/>
+  <g id="sixty" transform="translate(512 512) scale(.86) translate(-1694 -362)" fill="url(#icon-led)" fill-rule="evenodd">
+    <path id="digit-six" transform="translate(-12 0)" d="M1410 156H1641V252H1431C1403 252 1388 269 1384 304C1396 298 1412 295 1427 295H1569C1622 295 1664 333 1664 387V457C1664 521 1621 568 1559 568H1380C1318 568 1272 522 1272 460V308C1272 223 1330 156 1410 156ZM1412 386C1395 386 1386 395 1386 412V447C1386 463 1395 472 1412 472H1526C1542 472 1551 463 1551 447V412C1551 395 1542 386 1526 386Z"/>
+    <path id="digit-zero" transform="translate(12 0)" d="M1797 156H2000C2065 156 2115 208 2115 274V453C2115 519 2065 568 2000 568H1797C1732 568 1684 519 1684 453V274C1684 208 1732 156 1797 156ZM1830 252C1810 252 1798 264 1798 284V441C1798 460 1810 472 1830 472H1967C1986 472 1998 460 1998 441V284C1998 264 1986 252 1967 252Z"/>
+  </g>
+</svg>
