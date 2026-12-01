@@ -12,16 +12,16 @@ function Read-Source([string]$Path) {
     [IO.File]::ReadAllText((Join-Path $root $Path), $utf8).Replace("`r`n", "`n")
 }
 $page = Read-Source 'src/web/index.html'
-$logo = [IO.File]::ReadAllBytes((Join-Path $root 'assets/brand/Luma60.svg'))
+$logo = $utf8.GetBytes((Read-Source 'assets/brand/Luma60.svg'))
 $page = $page.Replace('LUMA60_LOGO_DATA', 'data:image/svg+xml;base64,' + [Convert]::ToBase64String($logo))
-$darkLogo = [IO.File]::ReadAllBytes((Join-Path $root 'assets/brand/Luma60-dark.svg'))
+$darkLogo = $utf8.GetBytes((Read-Source 'assets/brand/Luma60-dark.svg'))
 $page = $page.Replace('LUMA60_DARK_LOGO_DATA', 'data:image/svg+xml;base64,' + [Convert]::ToBase64String($darkLogo))
 $css = @('src/web/foundation.css','src/web/keyboard.css','src/web/inspector.css') | ForEach-Object { Read-Source $_ }
 $css = $css -join [Environment]::NewLine
 $font = [IO.File]::ReadAllBytes((Join-Path $root 'assets/fonts/ObelMono-VF.woff2'))
 $css = $css.Replace('OBEL_FONT_DATA', 'data:font/woff2;base64,' + [Convert]::ToBase64String($font))
 foreach ($iconName in 'sun','moon') {
-    $iconData = [IO.File]::ReadAllBytes((Join-Path $root "assets/icons/$iconName.svg"))
+    $iconData = $utf8.GetBytes((Read-Source "assets/icons/$iconName.svg"))
     $css = $css.Replace(('LUMA60_' + $iconName.ToUpperInvariant() + '_DATA'), 'data:image/svg+xml;base64,' + [Convert]::ToBase64String($iconData))
 }
 $modules = @(
