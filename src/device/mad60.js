@@ -137,11 +137,15 @@ async function openMad60(device) {
     if (device.opened) await device.close();
   }
 
+  function renderStaticFrame(color,brightness,speed,balance) {
+    return exchange([0x07,0x41,MAD60.lighting.static,0,speed,...rgb(balanceColor(color,balance)),brightness]);
+  }
+
   device.addEventListener('inputreport',receive);
   try {
     const version = await exchange([0x01]);
     if (version[1] !== 0 || version[2] !== 9) throw new Error('Phiên bản giao thức USB này chưa được hỗ trợ.');
-    return {device,read,apply,close};
+    return {device,read,apply,close,renderStaticFrame};
   } catch (error) {
     await close();
     throw error;

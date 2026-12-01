@@ -9,7 +9,7 @@ if (-not [IO.Path]::IsPathRooted($OutputDirectory)) {
 $output = (New-Item -ItemType Directory -Force -Path $OutputDirectory).FullName
 $utf8 = [Text.UTF8Encoding]::new($false)
 function Read-Source([string]$Path) {
-    [IO.File]::ReadAllText((Join-Path $root $Path), $utf8)
+    [IO.File]::ReadAllText((Join-Path $root $Path), $utf8).Replace("`r`n", "`n")
 }
 $page = Read-Source 'src/web/index.html'
 $logo = [IO.File]::ReadAllBytes((Join-Path $root 'assets/brand/Luma60.svg'))
@@ -27,13 +27,13 @@ foreach ($iconName in 'sun','moon') {
 $modules = @(
     'src/colors.js', 'src/device/led-balance.js', 'src/device/mad60-model.js', 'src/device/mad60.js', 'src/device/registry.js',
     'src/web/draft.js', 'src/web/inspector.js', 'src/web/keyboard.js', 'src/web/lighting-preview.js',
-    'src/web/preset-files.js', 'src/web/theme.js', 'src/web/webhid-ui.js', 'src/web/led-balance-ui.js', 'src/web/usb-diagnostics.js', 'src/web/app.js'
+    'src/web/preset-files.js', 'src/web/theme.js', 'src/web/webhid-ui.js', 'src/web/led-balance-ui.js', 'src/web/live-breathing.js', 'src/web/usb-diagnostics.js', 'src/web/app.js'
 )
 $comment = @('THIRD-PARTY-NOTICES.txt','assets/fonts/OFL.txt','assets/icons/LICENSE.txt') | ForEach-Object { Read-Source $_ }
 $comment = $comment -join [Environment]::NewLine
 $nl = [Environment]::NewLine
 $presetFiles = Get-ChildItem -LiteralPath (Join-Path $root 'presets') -File -Filter '*.json' | Sort-Object Name
-$presets = @($presetFiles | ForEach-Object { [IO.File]::ReadAllText($_.FullName, $utf8) }) -join (',' + $nl)
+$presets = @($presetFiles | ForEach-Object { Read-Source ('presets/' + $_.Name) }) -join (',' + $nl)
 $javascript = @(
     '/*', $comment, '*/', '(() => {', "'use strict';", ('const BUNDLED_PRESETS = [' + $presets + '];'),
     (($modules | ForEach-Object { Read-Source $_ }) -join $nl), '})();'

@@ -16,6 +16,7 @@ mock_hid = """
   let light = [19,0,127,156,0,0,210];
   const colors = new Uint8Array(210);
   const commands = [];
+  const frames = [];
   const levels = [0,4,12,26,48,80,125,183,255];
   const gamma = value => {
     const stop = Math.min(7,Math.floor(value/32));
@@ -28,7 +29,10 @@ mock_hid = """
     commands.push([a,b,c]);
     if (a === 1) reply[2] = 9;
     if (a === 8 && b === 0x41) reply.set(light,2);
-    if (a === 7 && b === 0x41) light = [...payload.slice(2,9)];
+    if (a === 7 && b === 0x41) {
+      light = [...payload.slice(2,9)];
+      frames.push(light);
+    }
     if (a === 8 && b === 0x45) reply.set(colors.slice((c*14+d)*3,(c*14+d+e)*3),5);
     if (a === 7 && b === 0x42) {
       for (let i = 0; i < e; i++) {
@@ -55,7 +59,7 @@ mock_hid = """
     return [device];
   };
   Object.defineProperty(navigator,'hid',{value:hid});
-  window.mock = {device,hid,colors,commands};
+  window.mock = {device,hid,colors,commands,frames};
 })();
 """
 
@@ -140,6 +144,21 @@ with sync_playwright() as playwright:
     connected.locator('#brightness').evaluate("e=>{e.value=0;e.dispatchEvent(new Event('change',{bubbles:true}));}")
     expect(connected.locator('#message')).to_contain_text('Đã áp dụng')
     assert connected.evaluate("mock.commands.filter(c=>c[0]===7 && c[1]===65).at(-1)[2]") == 0
+    connected.locator('#brightness').evaluate("e=>{e.value=100;e.dispatchEvent(new Event('change',{bubbles:true}));}")
+    connected.locator('#effect').select_option('26')
+    expect(connected.locator('#message')).to_contain_text('Luma60 đang đổi màu')
+    assert not connected.locator('#save').is_enabled()
+    for _ in range(12):
+        frames = connected.evaluate('mock.frames.filter(f=>f[0]===2)')
+        if len({tuple(f[3:6]) for f in frames})>2 and len({f[6] for f in frames})>2:
+            break
+        connected.wait_for_timeout(125)
+    else:
+        raise AssertionError('Live breathing must change both RGB and brightness')
+    connected.locator('#host-breathing').uncheck()
+    expect(connected.locator('#message')).to_contain_text('Đã áp dụng')
+    assert connected.evaluate('mock.frames.at(-1)[0]') == 26
+    assert connected.locator('#save').is_enabled()
     connected.evaluate("""() => {
       const event = new Event('disconnect');
       Object.defineProperty(event,'device',{value:mock.device});

@@ -8,6 +8,7 @@ Mở `dist/Luma60.exe`. App mở cửa sổ riêng bằng Edge hoặc Chrome, v�
 
 - **Bộ màu** có sáu mẫu `LUT-01` đến `LUT-06`. Bấm một mẫu để đổi sơ đồ. Nếu USB đã kết nối, app gửi cấu hình tạm và đọc lại phản hồi.
 - **Hiệu ứng** có chế độ có sẵn của firmware. Khi đã kết nối, màu, độ sáng và tốc độ được gửi tự động trong lúc chỉnh. **Gửi lại** hữu ích nếu USB báo lỗi.
+- **Nhịp thở đa sắc** mặc định chạy bằng Luma60 để màu và độ sáng thay đổi ngay cả khi chế độ của MAD60 đứng màu. Giữ cửa sổ mở để hiệu ứng tiếp tục. Bỏ chọn **Chạy nhịp thở bằng Luma60** nếu muốn thử hoặc lưu chế độ firmware.
 - **Từng phím** cho phép chọn một hoặc nhiều phím, tô bằng ô màu, bảng chọn màu hoặc mã HEX.
 - **Lưu vào bàn phím** gửi cấu hình và yêu cầu firmware lưu đèn. **Mở preset** và **Xuất preset** dùng tệp JSON.
 - **Kiểm tra RGB** nằm trong tab **Hiệu ứng**. Bài thử gửi tắt đèn và ba màu đơn rồi gửi lại cấu hình trước đó. Bài thử không yêu cầu lưu flash.

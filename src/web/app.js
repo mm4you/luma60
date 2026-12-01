@@ -1,4 +1,5 @@
 function redraw() {
+  $('breathing-options').hidden = draft.effect !== model.lighting.spectrumBreathing;
   const preset = BUNDLED_PRESETS.find(preset => preset.effect === draft.effect &&
     preset.brightness === draft.brightness && preset.speed === draft.speed && preset.color === draft.color &&
     preset.colors.every((color,index) => color === draft.colors[index]));
@@ -12,7 +13,7 @@ function redraw() {
   selectionReadout();
   $('undo').disabled = !undo.length;
   $('redo').disabled = !redo.length;
-  $('effect-color').hidden = !tint;
+  $('effect-color').hidden = !tint || (id === model.lighting.spectrumBreathing && $('host-breathing').checked);
   $('picker').value = brush;
   $('hex').value = brush;
   $('hex').removeAttribute('aria-invalid');

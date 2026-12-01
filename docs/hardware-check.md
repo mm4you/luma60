@@ -12,3 +12,5 @@ Thiết bị hiện tại báo `373B:1054`, HID usage `FF60:0061`, VIA 9. Luma60
 Bài kiểm thử Chrome dùng thiết bị HID mô phỏng để kiểm tra chọn phím, tô màu, đọc, gửi, lưu, ngắt kết nối và nhập hoặc xuất preset. Kiểm tra qua USB thật xác minh dữ liệu firmware. Cần thêm quan sát bằng mắt trước khi xác nhận màu và chuyển động.
 
 Trong lần kiểm tra MAD60 đang kết nối ngày 01/12/2026, firmware trả lại cả sáu bảng màu và đúng bộ thông số gửi tự động cho hiệu ứng 28, tốc độ 173, độ sáng 106. Cấu hình trước thử nghiệm được phục hồi chính xác và không gọi lệnh lưu. Việc các giá trị khớp qua USB không xác nhận màu LED nhìn bằng mắt.
+
+Với **Nhịp thở đa sắc** do Luma60 tạo, thử nghiệm USB ghi nhận 9 bộ RGB và 10 mức độ sáng khác nhau trong 10 mẫu liên tiếp. Chế độ này cần Luma60 chạy để tiếp tục đổi màu.
