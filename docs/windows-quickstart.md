@@ -1,6 +1,6 @@
 # Luma60 cho MAD60 HE RGB
 
-**Bản thử nghiệm 0.1.1.** Sáu LUT đã được tinh chỉnh trên một MAD60 HE RGB. Màu trên sơ đồ mô tả giá trị RGB gửi đi, còn sắc độ thực tế tùy vào đèn. File .exe chưa ký Authenticode. Việc lưu cấu hình sau khi rút cáp đang chờ xác minh.
+**Bản thử nghiệm 0.1.1.** Sáu LUT đã được tinh chỉnh trên một MAD60 HE RGB. Màu trên sơ đồ mô tả giá trị RGB gửi đi, còn sắc độ thực tế tùy vào đèn. File .exe chưa ký Authenticode. Đã xác nhận một LUT tùy chỉnh giữ nguyên sau khi lưu, rút cáp và cắm lại.
 
 Giải nén rồi mở `Luma60.exe`. Ứng dụng sử dụng Edge hoặc Chrome trên máy để mở cửa sổ điều khiển. Bạn cũng có thể mở `Luma60.html` trực tiếp trong Edge hoặc Chrome.
 

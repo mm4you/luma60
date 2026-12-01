@@ -15,7 +15,7 @@ Trong lần kiểm tra MAD60 đang kết nối ngày 01/12/2026, firmware trả 
 
 Với **Nhịp thở đa sắc** do Luma60 tạo, thử nghiệm USB ghi nhận 9 bộ RGB và 10 mức độ sáng khác nhau trong 10 mẫu liên tiếp. Chế độ này cần Luma60 chạy để tiếp tục đổi màu.
 
-Người dùng xác nhận Nhịp thở đa sắc do Luma60 chạy làm LED thật đổi màu. Phép thử từng màu cơ bản lần lượt hiện đúng đỏ, lục và lam. Phép thử tạm thời với cả ba vùng cùng lúc cũng hiện đúng ba màu trên MAD60. Trên MAD60 đã thử, cả sáu LUT đều cho màu LED khác bản xem trước, dù firmware đọc lại các bảng màu đã gửi. Riêng LUT-01 chỉ hiện lam và lục. Chưa xác minh việc lưu qua lần rút cáp và kết nối lại.
+Người dùng xác nhận Nhịp thở đa sắc do Luma60 chạy làm LED thật đổi màu. Phép thử từng màu cơ bản lần lượt hiện đúng đỏ, lục và lam. Phép thử tạm thời với cả ba vùng cùng lúc cũng hiện đúng ba màu trên MAD60. Trên bản 0.1.0, cả sáu LUT đều cho màu LED khác bản xem trước, dù firmware đọc lại các bảng màu đã gửi. Riêng LUT-01 chỉ hiện lam và lục.
 
 Trong phép thử màu hỗn hợp theo vùng, `#E9943B` của hàng số LUT-01 hiện thành xanh lá mạ. Khi thử đỏ thuần `#FF0000`, `#FF2000` và `#FF4000` trong ba vùng ở cùng chế độ tùy chỉnh, màu quan sát lần lượt là đỏ, vàng cam và vàng chanh. Các mã này mô tả giá trị gửi qua USB trên mẫu đang thử. Cân bằng màu trong Luma60 cập nhật sơ đồ theo mức chỉnh và giữ nguyên mã đã nhập. Trong lần thử theo đúng bố cục LUT-01, người dùng xác nhận Esc lên đỏ và hàng số 1–0 lên vàng cam khi gửi lần lượt #FF0000 và #FF2000. Hai giá trị này đã được đưa vào LUT-01 trên nhánh phát triển. Các vùng còn lại của LUT-01 tiếp tục được đối chiếu bằng mắt.
 
@@ -28,3 +28,5 @@ Với LUT-06 ở độ sáng 87/210, người dùng xác nhận thấy đủ cá
 Với LUT-02, phép thử đỏ riêng xác nhận đúng bốn vị trí W, A, S và D. Người dùng thấy cả bốn phím nổi rõ khi đổi nền phím chữ sang lam đậm và tăng độ bão hòa xanh non ở WASD.
 
 Với LUT-05, người dùng xác nhận phân biệt được dải lam sang lục, hàng dưới vàng cát và hai điểm gần trắng ở F và J. Các mã xuất USB cho F và J là `#FF4060` trên mẫu đã thử.
+
+Trên v0.1.1, người dùng chọn LUT, bấm **Lưu vào bàn phím**, rút cáp USB rồi cắm lại và xác nhận màu giữ nguyên. Công cụ chỉ đọc bắt được thời điểm bàn phím ngắt và kết nối lại. Dữ liệu chế độ tùy chỉnh, tốc độ 127, độ sáng 160 và toàn bộ 70 vị trí RGB giống hệt trước khi rút cáp.
