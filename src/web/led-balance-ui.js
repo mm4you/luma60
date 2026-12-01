@@ -19,6 +19,7 @@ function showBalance() {
 function changeBalance(next) {
   ledBalance = next;
   showBalance();
+  drawPreview(performance.now());
   try { localStorage.setItem(balanceStorageKey,JSON.stringify(ledBalance)); } catch { /* USB updates still work. */ }
   queueLighting(draft);
 }

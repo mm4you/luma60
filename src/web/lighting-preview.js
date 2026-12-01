@@ -8,7 +8,8 @@ function drawPreview(now) {
   const time = reducedMotion.matches ? 0 : now * (.0004 + rate*.000004);
   const power = (previewAdjustments.brightness ?? draft.brightness) / model.lighting.maxBrightness;
   for (const key of keys) {
-    let [r,g,b] = rgb(draft.effect === 1 ? draft.colors[key.index] : draft.color);
+    const configuredColor = draft.effect === model.lighting.custom ? draft.colors[key.index] : draft.color;
+    let [r,g,b] = rgb(balanceColor(configuredColor,ledBalance));
     let brightness = power;
     switch (draft.effect) {
       case 0: brightness=0; break;

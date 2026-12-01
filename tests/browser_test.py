@@ -137,6 +137,9 @@ with sync_playwright() as playwright:
     connected.locator('#gain-green').evaluate("e=>{e.value=50;e.dispatchEvent(new Event('input',{bubbles:true}));}")
     expect(connected.locator('#message')).to_contain_text('Đã áp dụng')
     assert connected.evaluate('mock.colors[49]') < 234
+    assert connected.get_by_role('button',name='W',exact=True).evaluate(
+        "key => getComputedStyle(key, '::after').backgroundColor"
+    ) == 'rgb(134, 123, 183)'
     assert not connected.evaluate("mock.commands.some(c=>c[0]===3)")
     connected.locator("#save").click()
     expect(connected.locator('#message')).to_contain_text('xác nhận lưu')
