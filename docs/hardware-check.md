@@ -22,3 +22,5 @@ Trong phép thử màu hỗn hợp theo vùng, `#E9943B` của hàng số LUT-01
 Trên LUT-03 thử nghiệm, Esc dùng `#FF0000`, phím 1–5 dùng `#FF2C00` và hàng Q–P dùng `#CA1704`. Người dùng phân biệt được các vùng đỏ, vàng, cam đồng và hàng dưới xanh lục trên MAD60. Các tông ấm đã được cập nhật trong LUT-03 trên nhánh phát triển.
 
 Trên LUT-04 thử nghiệm, người dùng xác nhận thấy các vùng tím ở cụm F và J, lam ở rìa và hồng ở phím cách. Bản phát triển dùng `#FF35BB` cho F và J và `#FF0052` cho phím cách.
+
+Với LUT-06 ở độ sáng 87/210, người dùng xác nhận thấy đủ các vùng cam, đỏ mận, tím và vàng ấm. Tông đỏ mận nhìn hơi ngả hồng. Bản phát triển giữ các mã từ lượt thử này.
