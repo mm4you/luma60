@@ -143,10 +143,25 @@ with sync_playwright() as playwright:
     assert not connected.evaluate("mock.commands.some(c=>c[0]===3)")
     connected.locator("#save").click()
     expect(connected.locator('#message')).to_contain_text('xác nhận lưu')
+    saved_colors = connected.evaluate('Array.from(mock.colors)')
+    save_count = connected.evaluate('mock.commands.filter(c=>c[0]===3).length')
+    connected.locator('#effect').select_option('28')
+    expect(connected.locator('#message')).to_contain_text('Luma60 đang chạy dải màu')
+    assert not connected.locator('#save').is_enabled()
+    first_stream = connected.evaluate('Array.from(mock.colors)')
+    assert first_stream[:3] != first_stream[18:21]
+    expect(connected.locator('#test-rgb')).to_be_disabled()
+    connected.wait_for_function('(first) => mock.colors.some((value,index)=>value!==first[index])', arg=first_stream)
+    connected.locator('#host-stream').uncheck()
+    expect(connected.locator('#message')).to_contain_text('Đã áp dụng')
+    assert connected.evaluate('Array.from(mock.colors)') == saved_colors
+    assert connected.evaluate('mock.frames.at(-1)[0]') == 28
+    assert connected.evaluate('mock.commands.filter(c=>c[0]===3).length') == save_count
+    assert connected.locator('#save').is_enabled()
     assert connected.evaluate("mock.commands.some(c=>c.join(',')==='3,150,18')")
     connected.locator('#brightness').evaluate("e=>{e.value=0;e.dispatchEvent(new Event('change',{bubbles:true}));}")
     expect(connected.locator('#message')).to_contain_text('Đã áp dụng')
-    assert connected.evaluate("mock.commands.filter(c=>c[0]===7 && c[1]===65).at(-1)[2]") == 0
+    connected.wait_for_function("() => mock.frames.at(-1)[0] === 0")
     connected.locator('#brightness').evaluate("e=>{e.value=100;e.dispatchEvent(new Event('change',{bubbles:true}));}")
     connected.locator('#effect').select_option('26')
     expect(connected.locator('#message')).to_contain_text('Luma60 đang đổi màu')

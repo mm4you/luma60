@@ -7,7 +7,7 @@ const MAD60 = {
   colorPacketKeys: 8,
   gridUnits: 60,
   lutSampleKeys: [0,4,16,34,62],
-  lighting: {custom:1, static:2, off:0, spectrumBreathing:26, maxBrightness:210, minSpeed:1, maxSpeed:255},
+  lighting: {custom:1, static:2, off:0, spectrumBreathing:26, colorStream:28, maxBrightness:210, minSpeed:1, maxSpeed:255},
   filter: {vendorId:0x373b, productId:0x1054, usagePage:0xff60, usage:0x61},
   rows: [
     ['Esc','1','2','3','4','5','6','7','8','9','0','−','=','Backspace'],

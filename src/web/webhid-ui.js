@@ -34,9 +34,9 @@ function controls() {
   $('connection-label').textContent = online ? model.name : 'Chưa kết nối';
   $('status-dot').classList.toggle('online',online);
   $('read').disabled = !online || busy;
-  $('test-rgb').disabled = !online || busy;
+  $('test-rgb').disabled = !online || busy || Boolean(liveEffect);
   for (const id of ['apply','save']) $(id).disabled = !online || busy || !model.effects.some(effect => effect[0] === draft.effect);
-  if (usesLiveBreathing(draft)) $('save').disabled = true;
+  if (usesLiveEffect(draft)) $('save').disabled = true;
 }
 
 async function deviceAction(action) {
@@ -56,9 +56,10 @@ async function deviceAction(action) {
 }
 $('connect').addEventListener('click',() => deviceAction(async () => {
   if (session) {
-    stopLiveBreathing();
+    stopLiveEffect();
     clearLightingQueue();
     const current = session;
+    await current.stopColorStream();
     session = null;
     await current.close();
     note('Đã ngắt kết nối.');
@@ -104,7 +105,7 @@ async function connectKeyboard({device,driver}) {
   }
 }
 $('read').addEventListener('click',() => deviceAction(async () => {
-  if (liveBreathing) { note('Luma60 đang chạy nhịp thở theo cấu hình hiện tại.'); return; }
+  if (liveEffect) { note('Luma60 đang chạy hiệu ứng theo cấu hình hiện tại.'); return; }
   const currentRevision = revision;
   const settings = await session.read();
   if (revision !== currentRevision) { note('Bản chỉnh sửa đã thay đổi trong lúc đọc. Các thay đổi vẫn được giữ.'); return; }
@@ -120,13 +121,16 @@ function sendLighting(save=false,presetId='',settings=draft) {
     return;
   }
   return deviceAction(async () => {
-    if (save && usesLiveBreathing(settings)) return;
-    stopLiveBreathing();
+    if (save && usesLiveEffect(settings)) return;
+    stopLiveEffect();
     if (save) clearLightingQueue();
+    if (!usesLiveStream(settings)) await session.stopColorStream();
     note(save ? 'Đang lưu vào bàn phím…' : 'Đang gửi LED qua USB…');
-    if (usesLiveBreathing(settings)) {
-      await startLiveBreathing(settings);
-      note('Luma60 đang đổi màu và độ sáng. Giữ cửa sổ mở để hiệu ứng tiếp tục.');
+    if (usesLiveEffect(settings)) {
+      await startLiveEffect(settings);
+      note(usesLiveStream(settings)
+        ? 'Luma60 đang chạy dải màu. Giữ cửa sổ mở để hiệu ứng tiếp tục.'
+        : 'Luma60 đang đổi màu và độ sáng. Giữ cửa sổ mở để hiệu ứng tiếp tục.');
       return;
     }
     await session.apply(settings,{save,repaint:Boolean(presetId),balance:ledBalance});
@@ -136,7 +140,7 @@ function sendLighting(save=false,presetId='',settings=draft) {
 navigator.hid?.addEventListener('disconnect',event => {
   if (event.device !== session?.device) return;
   const current = session;
-  stopLiveBreathing();
+  stopLiveEffect();
   clearLightingQueue();
   session = null;
   current.close().catch(()=>{});

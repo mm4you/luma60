@@ -30,3 +30,5 @@ Với LUT-02, phép thử đỏ riêng xác nhận đúng bốn vị trí W, A, 
 Với LUT-05, người dùng xác nhận phân biệt được dải lam sang lục, hàng dưới vàng cát và hai điểm gần trắng ở F và J. Các mã xuất USB cho F và J là `#FF4060` trên mẫu đã thử.
 
 Trên v0.1.1, người dùng chọn LUT, bấm **Lưu vào bàn phím**, rút cáp USB rồi cắm lại và xác nhận màu giữ nguyên. Công cụ chỉ đọc bắt được thời điểm bàn phím ngắt và kết nối lại. Dữ liệu chế độ tùy chỉnh, tốc độ 127, độ sáng 160 và toàn bộ 70 vị trí RGB giống hệt trước khi rút cáp.
+
+Trong phép thử Dải màu chuyển động do Luma60 tạo, máy đọc được 145 mẫu màu khác nhau ở hàng số qua USB. Nhiều phím trong cùng mẫu có giá trị RGB khác nhau. Khi chuyển về chế độ firmware, dữ liệu của cả 70 vị trí RGB trở về đúng bảng màu trước thử nghiệm. Phép thử không gửi lệnh lưu flash.

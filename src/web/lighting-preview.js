@@ -15,7 +15,14 @@ function drawPreview(now) {
       case 0: brightness=0; break;
       case 3: brightness *= Math.max(.12,1-Math.abs(key.x-.5)*1.8); break;
       case 6: brightness *= .5+.5*Math.sin(time*3); break;
-      case 7: case 8: case 9: case 11: case 28:
+      case 28:
+        if (usesLiveStream(draft)) {
+          const elapsed = reducedMotion.matches ? 0 : now-(liveEffect?.started ?? 0);
+          [r,g,b] = rgb(balanceColor(streamColor(key.x,rate,elapsed),ledBalance));
+          break;
+        }
+        // The firmware mode uses the selected color.
+      case 7: case 8: case 9: case 11:
         brightness *= .52+.48*Math.sin(time*4-key.x*11-key.row*.5); break;
       case 31: case 36: case 39: {
         const age = now-key.hit;

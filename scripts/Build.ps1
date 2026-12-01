@@ -27,7 +27,7 @@ foreach ($iconName in 'sun','moon') {
 $modules = @(
     'src/colors.js', 'src/device/led-balance.js', 'src/device/mad60-model.js', 'src/device/mad60.js', 'src/device/registry.js',
     'src/web/draft.js', 'src/web/inspector.js', 'src/web/keyboard.js', 'src/web/lighting-preview.js',
-    'src/web/preset-files.js', 'src/web/theme.js', 'src/web/webhid-ui.js', 'src/web/led-balance-ui.js', 'src/web/live-breathing.js', 'src/web/usb-diagnostics.js', 'src/web/app.js'
+    'src/web/preset-files.js', 'src/web/theme.js', 'src/web/webhid-ui.js', 'src/web/led-balance-ui.js', 'src/web/live-effects.js', 'src/web/usb-diagnostics.js', 'src/web/app.js'
 )
 $comment = @('THIRD-PARTY-NOTICES.txt','assets/fonts/OFL.txt','assets/icons/LICENSE.txt') | ForEach-Object { Read-Source $_ }
 $comment = $comment -join [Environment]::NewLine

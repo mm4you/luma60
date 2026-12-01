@@ -30,6 +30,7 @@ async function openMad60(device) {
   let lastRawColors;
   let knownColors;
   let knownWireColors;
+  let streamBackup;
   const {rows,columns} = MAD60.matrix;
   const keyCount = rows*columns;
   const blockKeys = MAD60.colorPacketKeys;
@@ -104,16 +105,12 @@ async function openMad60(device) {
       lastRawColors = null;
       for (let start=0; start<keyCount;) {
         if (!shouldWrite[start]) {start++; continue;}
-        const row = Math.floor(start/columns), col = start%columns;
-        const blockEnd = Math.min(start+blockKeys,(row+1)*columns);
+        const rowEnd = (Math.floor(start/columns)+1)*columns;
+        const blockEnd = Math.min(start+blockKeys,rowEnd);
         let end = start+1;
         while (end < blockEnd && shouldWrite[end]) end++;
         const colors = desired.slice(start,end);
-        // Full updates match the vendor's row-aligned eight-position packets.
-        // The short block at the end of a matrix row is padded with zeros.
-        const count = repaint ? blockKeys : colors.length;
-        const wireColors = Array.from({length:count},(_,index)=>rgb(colors[index] || '#000000')).flat();
-        await exchange([0x07,0x42,row,col,count,...wireColors],[0x07,0x42,row,col,count]);
+        await writeColorBlock(start,colors,repaint ? blockKeys : colors.length);
         start = end;
       }
       const verified = await readRawColors();
@@ -131,6 +128,46 @@ async function openMad60(device) {
     if (save) await exchange([0x03,0x96,0x12],[0x03,0x96,0x12]);
   }
 
+  function writeColorBlock(start,colors,count) {
+    const address = [Math.floor(start/columns),start%columns,count];
+    // Full updates use eight positions and pad the short block at the end of each row.
+    const wire = Array.from({length:count},(_,index)=>rgb(colors[index] || '#000000')).flat();
+    return exchange([0x07,0x42,...address,...wire],[0x07,0x42,...address]);
+  }
+
+  async function renderColorFrame(colors,balance) {
+    lastRawColors = null;
+    for (let row=0; row<rows; row++) {
+      for (let col=0; col<columns; col+=blockKeys) {
+        const start = row*columns+col;
+        const end = start+Math.min(blockKeys,columns-col);
+        const wire = colors.slice(start,end).map(color=>balanceColor(color,balance));
+        await writeColorBlock(start,wire,blockKeys);
+      }
+    }
+  }
+
+  async function startColorStream(settings,colors,balance) {
+    if (!streamBackup) {
+      const mode = await exchange([0x08,0x41]);
+      const raw = await readRawColors();
+      const wire = raw.map((color,index) =>
+        color === lastRawColors?.[index] && knownWireColors?.[index] !== undefined
+          ? knownWireColors[index] : decodeMad60(rgb(color)));
+      streamBackup = {mode,wire};
+    }
+    await apply({...settings,effect:MAD60.lighting.custom},{modeOnly:true,repaint:true,balance});
+    await renderColorFrame(colors,balance);
+  }
+
+  async function stopColorStream() {
+    if (!streamBackup) return;
+    const {mode,wire} = streamBackup;
+    await renderColorFrame(wire,NEUTRAL_LED_BALANCE);
+    const restoreColor = decodeMad60(mode.slice(5,8),true);
+    await exchange([0x07,0x41,...mode.slice(2,5),...rgb(restoreColor),mode[8]]);
+    streamBackup = null;
+  }
   async function close() {
     device.removeEventListener('inputreport',receive);
     if (pending) pending.finish(new Error('Đã ngắt USB.'));
@@ -145,7 +182,7 @@ async function openMad60(device) {
   try {
     const version = await exchange([0x01]);
     if (version[1] !== 0 || version[2] !== 9) throw new Error('Phiên bản giao thức USB này chưa được hỗ trợ.');
-    return {device,read,apply,close,renderStaticFrame};
+    return {device,read,apply,close,renderStaticFrame,startColorStream,renderColorFrame,stopColorStream};
   } catch (error) {
     await close();
     throw error;
