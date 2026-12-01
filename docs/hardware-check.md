@@ -14,3 +14,5 @@ Bài kiểm thử Chrome dùng thiết bị HID mô phỏng để kiểm tra ch�
 Trong lần kiểm tra MAD60 đang kết nối ngày 01/12/2026, firmware trả lại cả sáu bảng màu và đúng bộ thông số gửi tự động cho hiệu ứng 28, tốc độ 173, độ sáng 106. Cấu hình trước thử nghiệm được phục hồi chính xác và không gọi lệnh lưu. Việc các giá trị khớp qua USB không xác nhận màu LED nhìn bằng mắt.
 
 Với **Nhịp thở đa sắc** do Luma60 tạo, thử nghiệm USB ghi nhận 9 bộ RGB và 10 mức độ sáng khác nhau trong 10 mẫu liên tiếp. Chế độ này cần Luma60 chạy để tiếp tục đổi màu.
+
+Người dùng xác nhận Nhịp thở đa sắc do Luma60 chạy làm LED thật đổi màu. Phép thử từng màu cơ bản lần lượt hiện đúng đỏ, lục và lam. Phép thử tạm thời với cả ba vùng cùng lúc cũng hiện đúng ba màu trên MAD60. LUT-01 vẫn chỉ hiện lam và lục theo quan sát, dù firmware đọc lại bảng màu đã gửi. Chưa xác minh việc lưu qua lần rút cáp và kết nối lại.

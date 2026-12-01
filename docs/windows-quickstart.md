@@ -1,5 +1,7 @@
 # Luma60 cho MAD60 HE RGB
 
+**Bản thử nghiệm 0.1.0.** File .exe chưa ký Authenticode. Trên MAD60 đã thử, LUT-01 chỉ hiện lam và lục. Việc lưu cấu hình sau khi rút cáp đang chờ xác minh.
+
 Giải nén rồi mở `Luma60.exe`. Ứng dụng sử dụng Edge hoặc Chrome trên máy để mở cửa sổ điều khiển. Bạn cũng có thể mở `Luma60.html` trực tiếp trong Edge hoặc Chrome.
 
 1. Cắm MAD60 HE RGB qua USB. Mở **Kết nối bàn phím** và cấp quyền cho MAD60.
