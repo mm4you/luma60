@@ -24,3 +24,7 @@ Trên LUT-03 thử nghiệm, Esc dùng `#FF0000`, phím 1–5 dùng `#FF2C00` v�
 Trên LUT-04 thử nghiệm, người dùng xác nhận thấy các vùng tím ở cụm F và J, lam ở rìa và hồng ở phím cách. Bản phát triển dùng `#FF35BB` cho F và J và `#FF0052` cho phím cách.
 
 Với LUT-06 ở độ sáng 87/210, người dùng xác nhận thấy đủ các vùng cam, đỏ mận, tím và vàng ấm. Tông đỏ mận nhìn hơi ngả hồng. Bản phát triển giữ các mã từ lượt thử này.
+
+Với LUT-02, phép thử đỏ riêng xác nhận đúng bốn vị trí W, A, S và D. Người dùng thấy cả bốn phím nổi rõ khi đổi nền phím chữ sang lam đậm và tăng độ bão hòa xanh non ở WASD.
+
+Với LUT-05, người dùng xác nhận phân biệt được dải lam sang lục, hàng dưới vàng cát và hai điểm gần trắng ở F và J. Các mã xuất USB cho F và J là `#FF4060` trên mẫu đã thử.

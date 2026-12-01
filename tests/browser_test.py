@@ -130,16 +130,16 @@ with sync_playwright() as playwright:
     assert connected.locator("#effect").input_value() == "19"
     connected.get_by_role("button",name="LUT-02",exact=True).click()
     expect(connected.locator('#message')).to_contain_text('LUT-02 đã áp dụng')
-    assert connected.evaluate("Array.from(mock.colors.slice(48,51))") == [127,234,174]
+    assert connected.evaluate("Array.from(mock.colors.slice(48,51))") == [19,255,22]
     assert not connected.evaluate("mock.commands.some(c=>c[0]===3)")
     connected.locator('#tab-effect').click()
     connected.locator('.balance-panel summary').click()
     connected.locator('#gain-green').evaluate("e=>{e.value=50;e.dispatchEvent(new Event('input',{bubbles:true}));}")
     expect(connected.locator('#message')).to_contain_text('Đã áp dụng')
-    assert connected.evaluate('mock.colors[49]') < 234
+    assert connected.evaluate('mock.colors[49]') < 255
     assert connected.get_by_role('button',name='W',exact=True).evaluate(
         "key => getComputedStyle(key, '::after').backgroundColor"
-    ) == 'rgb(134, 123, 183)'
+    ) == 'rgb(19, 128, 22)'
     assert not connected.evaluate("mock.commands.some(c=>c[0]===3)")
     connected.locator("#save").click()
     expect(connected.locator('#message')).to_contain_text('xác nhận lưu')
